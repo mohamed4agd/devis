@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estimateur de Prix Transparent - Création Logo & Charte Graphique</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Simulez le coût de votre logo et identité visuelle en temps réel avec notre calculateur interactif et transparent. Choisissez vos options, formats, délais et obtenez un devis instantané.">
+    <meta name="author" content="Infographiste Freelance">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Design System / Variables */
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: rgba(17, 24, 39, 0.7);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --primary: #6366f1; /* Beautiful Indigo */
+            --primary-hover: #4f46e5;
+            --secondary: #a855f7; /* Vibrant Purple */
+            --accent: #10b981; /* Emerald green for positive/prices */
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --text-dark: #111827;
+            --neon-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+            --neon-accent-shadow: 0 0 20px rgba(168, 85, 247, 0.25);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Base Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(168, 85, 247, 0.15) 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Container & Grid Layout */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 5rem 1.5rem;
+        }
+
+        /* Header Styles */
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .badge {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 0.5rem 1.25rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            display: inline-block;
+            margin-bottom: 1rem;
+            box-shadow: var(--neon-shadow);
+            text-transform: uppercase;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff 30%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.02em;
+        }
+
+        header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* Calculator Split Grid */
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        @media (min-width: 1024px) {
+            .calculator-grid {
+                grid-template-columns: 1.7fr 1.3fr;
+            }
+        }
+
+        /* Cards Styling (Glassmorphism) */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 1.25rem;
+            padding: 2rem;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            margin-bottom: 1.75rem;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            border-color: rgba(99, 102, 241, 0.25);
+            box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.4);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: #ffffff;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 0.75rem;
+        }
+
+        .card-title svg {
+            width: 1.5rem;
+            height: 1.5rem;
+            color: var(--secondary);
+        }
+
+        /* Input Controls Layout */
+        /* Radio Cards (Logo Packages) */
+        .package-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .package-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .package-option {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .package-option input {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .package-content {
+            border: 2px solid var(--card-border);
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 0.75rem;
+            padding: 1.5rem 1.25rem;
+            text-align: center;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: var(--transition);
+        }
+
+        .package-option:hover .package-content {
+            border-color: rgba(99, 102, 241, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .package-option input:checked + .package-content {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+            box-shadow: var(--neon-shadow);
+        }
+
+        .package-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+
+        .package-price {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin: 0.5rem 0;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .package-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+            margin-top: 0.5rem;
+        }
+
+        /* Checkbox & Radio Option Groups */
+        .option-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .checkbox-label, .radio-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--card-border);
+            border-radius: 0.75rem;
+            padding: 1rem 1.25rem;
+            cursor: pointer;
+            transition: var(--transition);
+            user-select: none;
+        }
+
+        .checkbox-label:hover, .radio-label:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .checkbox-label.checked, .radio-label.checked {
+            border-color: rgba(168, 85, 247, 0.5);
+            background: rgba(168, 85, 247, 0.05);
+        }
+
+        .option-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* Custom Checkbox/Radio styling */
+        .custom-control {
+            position: relative;
+            width: 1.25rem;
+            height: 1.25rem;
+            border: 2px solid var(--text-muted);
+            border-radius: 4px;
+            display: inline-block;
+            transition: var(--transition);
+        }
+
+        .radio-label .custom-control {
+            border-radius: 50%;
+        }
+
+        .checkbox-label input, .radio-label input {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .checkbox-label input:checked ~ .custom-control {
+            background-color: var(--secondary);
+            border-color: var(--secondary);
+        }
+
+        .radio-label input:checked ~ .custom-control {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .custom-control::after {
+            content: '';
+            position: absolute;
+            display: none;
+        }
+
+        .checkbox-label input:checked ~ .custom-control::after {
+            display: block;
+            left: 5px;
+            top: 1px;
+            width: 4px;
+            height: 8px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        .radio-label input:checked ~ .custom-control::after {
+            display: block;
+            left: 4px;
+            top: 4px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: white;
+        }
+
+        .option-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+
+        .option-name {
+            font-weight: 600;
+            color: #ffffff;
+            font-size: 0.95rem;
+        }
+
+        .option-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .ompic-guidance-text {
+            color: #10b981;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .ompic-guidance-text a {
+            color: #10b981;
+            text-decoration: underline;
+        }
+
+        .option-price {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 0.95rem;
+            font-family: 'Montserrat', sans-serif;
+            background: rgba(16, 185, 129, 0.1);
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+        }
+
+        .option-badge {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.85rem;
+            background: rgba(99, 102, 241, 0.15);
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+        }
+
+        /* Responsive Grid for Selectors */
+        .select-group {
+            position: relative;
+            width: 100%;
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            background: rgba(17, 24, 39, 0.8);
+            border: 1px solid var(--card-border);
+            border-radius: 0.75rem;
+            color: #ffffff;
+            font-size: 1rem;
+            outline: none;
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            transition: var(--transition);
+        }
+
+        .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: var(--neon-shadow);
+        }
+
+        .select-wrapper {
+            position: relative;
+        }
+
+        .select-wrapper::after {
+            content: '▼';
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            right: 1.25rem;
+            top: 50%;
+            transform: translateY(-50%);
+            position: absolute;
+            pointer-events: none;
+        }
+
+        /* Meeting Mode / Geographical inputs styling */
+        .meeting-details {
+            margin-top: 1rem;
+            padding: 1.25rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px dashed var(--card-border);
+            border-radius: 0.75rem;
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .meeting-details.active {
+            display: block;
+        }
+
+        .flex-vertical {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .info-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Right Column Sticky Card */
+        .sticky-sidebar {
+            position: static;
+        }
+
+        @media (min-width: 1024px) {
+            .sticky-sidebar {
+                position: sticky;
+                top: 2rem;
+            }
+        }
+
+        .estimate-card {
+            background: linear-gradient(135deg, rgba(23, 28, 41, 0.95), rgba(13, 17, 28, 0.95));
+            border: 2px solid var(--primary);
+            border-radius: 1.5rem;
+            box-shadow: var(--neon-shadow);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .estimate-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .estimate-header h3 {
+            color: white;
+            font-size: 1.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .estimate-body {
+            padding: 2rem;
+            flex-grow: 1;
+        }
+
+        .price-section {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .price-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .price-display {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            text-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .price-currency {
+            font-size: 1.5rem;
+            color: var(--accent);
+            font-weight: 600;
+            align-self: flex-start;
+            margin-top: 0.5rem;
+        }
+
+        .summary-list {
+            margin-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            max-height: 280px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+
+        /* Custom Scrollbar for summary */
+        .summary-list::-webkit-scrollbar {
+            width: 4px;
+        }
+        .summary-list::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .summary-list::-webkit-scrollbar-thumb {
+            background: var(--card-border);
+            border-radius: 99px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            padding-bottom: 0.5rem;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
+        }
+
+        .summary-item-name {
+            color: var(--text-muted);
+            max-width: 70%;
+        }
+
+        .summary-item-val {
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .summary-item-val.accent {
+            color: var(--accent);
+        }
+
+        /* Action Buttons */
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            width: 100%;
+            padding: 1.1rem;
+            border-radius: 0.75rem;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            outline: none;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: var(--neon-shadow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.4);
+            filter: brightness(1.1);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            margin-top: 0.75rem;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        /* Final Request / Contact Form */
+        .contact-card {
+            background: rgba(17, 24, 39, 0.9);
+            border: 1px solid var(--card-border);
+            border-radius: 1.25rem;
+            padding: 2.5rem;
+            margin-top: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .input-group label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 0.9rem 1.1rem;
+            background: rgba(11, 15, 25, 0.8);
+            border: 1px solid var(--card-border);
+            border-radius: 0.75rem;
+            color: #ffffff;
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            border-color: var(--secondary);
+            box-shadow: var(--neon-accent-shadow);
+        }
+
+        .form-textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-actions {
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        @media (min-width: 640px) {
+            .form-actions {
+                flex-direction: row;
+                justify-content: flex-end;
+            }
+            .form-actions .btn {
+                width: auto;
+                min-width: 220px;
+            }
+        }
+
+        /* Alert/Notification Box */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--accent);
+            color: var(--text-dark);
+            font-weight: 600;
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transform: translateY(150%);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+        }
+
+        /* SVG Tooltip info */
+        .info-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 1rem;
+            height: 1rem;
+            background: rgba(255,255,255,0.1);
+            color: var(--text-muted);
+            border-radius: 50%;
+            font-size: 0.7rem;
+            cursor: help;
+            position: relative;
+            margin-left: 0.35rem;
+        }
+
+        .info-icon::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%) scale(0.8);
+            background: #1e293b;
+            color: white;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.5rem;
+            font-size: 0.75rem;
+            width: 220px;
+            text-align: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+            border: 1px solid var(--card-border);
+            line-height: 1.3;
+            z-index: 50;
+        }
+
+        .info-icon:hover::after {
+            opacity: 1;
+            transform: translateX(-50%) scale(1);
+        }
+
+        /* Footer policy disclaimer */
+        .pricing-disclaimer {
+            margin-top: 3rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 0.75rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Fixed Reset Button */
+        .reset-btn-fixed {
+            position: fixed;
+            top: 0.6rem;
+            right: 1rem;
+            z-index: 9999;
+            background: rgba(17, 24, 39, 0.85);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-muted);
+            padding: 0.3rem 0.75rem;
+            border-radius: 0.45rem;
+            font-size: 0.72rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            font-family: 'Inter', sans-serif;
+        }
+        .reset-btn-fixed:hover {
+            border-color: #ef4444;
+            color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        /* Keyframes */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Bouton réinitialisation fixe en haut à droite -->
+    <button class="reset-btn-fixed" onclick="document.getElementById('reset_warning_box').style.display='block'" title="Réinitialiser le simulateur">
+        ↺ Réinitialiser
+    </button>
+
+    <div class="container">
+        
+        <!-- Header -->
+        <header>
+            <div class="badge">Création Logo & Charte Graphique</div>
+            <h1>Simulez Votre Projet sur Mesure</h1>
+            <p>
+                Déterminez de manière transparente et professionnelle le budget de votre création de logo et identité visuelle. Modifiez les options à la carte pour adapter le devis à vos besoins.
+            </p>
+        </header>
+
+        <!-- Calculator & Sticky Card Grid -->
+        <div class="calculator-grid">
+            
+            <!-- Configurations (Left Panel) -->
+            <div class="calc-configurations">
+                
+                <!-- 1. Base Package Selection -->
+                <div class="card">
+                    <div class="card-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        1. Niveau de complexité du Logo
+                    </div>
+                    
+                    <div class="style-selection" style="margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--card-border);">
+                        <h4 style="color: #fff; margin-bottom: 1rem; font-size: 1.05rem;">Préférence de Style</h4>
+                        <div class="option-group" style="margin-bottom: 1rem;">
+                            <label class="radio-label checked" id="label-style-trust">
+                                <div class="option-left">
+                                    <input type="radio" name="style_preference" value="trust" checked onchange="toggleStyleOptions()">
+                                    <span class="custom-control"></span>
+                                    <div class="option-info">
+                                        <span class="option-name">Faites-moi des propositions</span>
+                                        <span class="option-desc">Je vous fais confiance sur le choix du style</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="radio-label" id="label-style-choose">
+                                <div class="option-left">
+                                    <input type="radio" name="style_preference" value="choose" onchange="toggleStyleOptions()">
+                                    <span class="custom-control"></span>
+                                    <div class="option-info">
+                                        <span class="option-name">Je sais ce que je veux</span>
+                                        <span class="option-desc">Choisir parmi une liste de styles</span>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div id="style_dropdown_container" style="display: none; margin-top: 1rem; background: rgba(11, 15, 25, 0.5); padding: 1rem; border-radius: 0.75rem; border: 1px solid var(--card-border);">
+                            <label style="font-size: 0.9rem; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 0.5rem;">Sélectionnez un style</label>
+                            <div class="select-wrapper">
+                                <select id="logo_style_select" class="form-select" onchange="handleStyleChange()">
+                                    <option value="" disabled selected>-- Choisissez un style --</option>
+                                    <option value="Logo Minimaliste">Logo Minimaliste</option>
+                                    <option value="Logo Moderne">Logo Moderne</option>
+                                    <option value="Logo Élégant">Logo Élégant</option>
+                                    <option value="Logo Corporate / Professionnel">Logo Corporate / Professionnel</option>
+                                    <option value="Logo Futuriste">Logo Futuriste</option>
+                                    <option value="Logo High-Tech">Logo High-Tech</option>
+                                    <option value="Logo Géométrique">Logo Géométrique</option>
+                                    <option value="Logo Abstrait">Logo Abstrait</option>
+                                    <option value="Logo Typographique">Logo Typographique</option>
+                                    <option value="Logo Monogramme (Initiales)">Logo Monogramme (Initiales)</option>
+                                    <option value="Logo Icône / Symbole">Logo Icône / Symbole</option>
+                                    <option value="Logo Mascotte">Logo Mascotte</option>
+                                    <option value="Logo Emblème / Badge">Logo Emblème / Badge</option>
+                                    <option value="Logo Vintage / Rétro">Logo Vintage / Rétro</option>
+                                    <option value="Logo Monoline">Logo Monoline</option>
+                                    <option value="Logo 3D">Logo 3D</option>
+                                    <option value="Logo Flat Design">Logo Flat Design</option>
+                                    <option value="Logo Gradient Moderne">Logo Gradient Moderne</option>
+                                    <option value="Logo Signature">Logo Signature</option>
+                                    <option value="Logo Féminin">Logo Féminin</option>
+                                    <option value="Logo Masculin">Logo Masculin</option>
+                                    <option value="Logo Dynamique / Sportif">Logo Dynamique / Sportif</option>
+                                    <option value="Logo Luxueux Noir & Or">Logo Luxueux Noir & Or</option>
+                                    <option value="Logo Nature / Organique">Logo Nature / Organique</option>
+                                    <option value="Logo Artisan / Handmade">Logo Artisan / Handmade</option>
+                                    <option value="Logo Gaming / Esport">Logo Gaming / Esport</option>
+                                    <option value="Logo Streetwear">Logo Streetwear</option>
+                                    <option value="Logo Immobilier">Logo Immobilier</option>
+                                    <option value="Logo Restaurant / Café">Logo Restaurant / Café</option>
+                                    <option value="Logo Mode / Fashion">Logo Mode / Fashion</option>
+                                    <option value="Logo Startup">Logo Startup</option>
+                                    <option value="Logo Instagram Brand">Logo Instagram Brand</option>
+                                    <option value="Logo Simple et Épuré">Logo Simple et Épuré</option>
+                                    <option value="Logo Coloré">Logo Coloré</option>
+                                    <option value="Logo Noir et Blanc">Logo Noir et Blanc</option>
+                                    <option value="Logo Luxe / Premium">Logo Luxe / Premium (Passer à l'offre Premium)</option>
+                                    <option value="Logo Créatif">Logo Créatif (Passer à l'offre Standard ou Premium)</option>
+                                    <option value="Autre">Autre (A définir)</option>
+                                </select>
+                            </div>
+                            
+                            <div id="style_description_box" style="display: none; margin-top: 1rem; padding: 1rem; background: rgba(99, 102, 241, 0.1); border-left: 4px solid var(--primary); border-radius: 0.5rem;">
+                                <h5 id="style_desc_title" style="color: #fff; margin-bottom: 0.25rem;"></h5>
+                                <p id="style_desc_text" style="font-size: 0.85rem; color: var(--text-muted);"></p>
+                            </div>
+
+                            <div id="style_other_box" style="display: none; margin-top: 1rem;">
+                                <label style="font-size: 0.9rem; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 0.5rem;">Définissez votre style</label>
+                                <textarea id="style_other_text" class="form-textarea" placeholder="Décrivez le style que vous avez en tête... (ambiance, couleurs, références visuelles)" style="height: 80px;" onchange="calculatePrice()"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="package-grid">
+                        
+                        <!-- Basic Package -->
+                        <label class="package-option">
+                            <input type="radio" name="logo_package" value="basic" checked onchange="calculatePrice()">
+                            <div class="package-content">
+                                <div>
+                                    <div class="package-name">Basic</div>
+                                    <p class="package-desc">Idéal pour démarrer une activité</p>
+                                </div>
+                                <div>
+                                    <div class="package-price">200 DH</div>
+                                    <p class="package-desc">• 1 concept créatif<br>• formats web standards<br>• 2 révisions incluses</p>
+                                </div>
+                            </div>
+                        </label>
+                        
+                        <!-- Standard Package -->
+                        <label class="package-option">
+                            <input type="radio" name="logo_package" value="standard" onchange="calculatePrice()">
+                            <div class="package-content">
+                                <div>
+                                    <div class="package-name">Standard</div>
+                                    <p class="package-desc">Le choix professionnel complet</p>
+                                </div>
+                                <div>
+                                    <div class="package-price">1000 DH</div>
+                                    <p class="package-desc">• 3 concepts au choix<br>• Fichiers vectoriels source<br>• 5 révisions incluses</p>
+                                </div>
+                            </div>
+                        </label>
+                        
+                        <!-- Premium Package -->
+                        <label class="package-option">
+                            <input type="radio" name="logo_package" value="premium" onchange="calculatePrice()">
+                            <div class="package-content">
+                                <div>
+                                    <div class="package-name">Premium</div>
+                                    <p class="package-desc">Identité de marque haut de gamme</p>
+                                </div>
+                                <div>
+                                    <div class="package-price">2500 DH</div>
+                                    <p class="package-desc">• 5 concepts originaux<br>• Guide de style / Charte<br>• Révisions illimitées</p>
+                                </div>
+                            </div>
+                        </label>
+
+                    </div>
+                </div>
+
+                <!-- 2. Additional Design Options -->
+                <div class="card">
+                    <div class="card-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        2. Options de design à la carte
+                    </div>
+                    <div class="option-group">
+                        
+                        <!-- Option 1: Brand Guidelines -->
+                        <label class="checkbox-label" id="label-brand-guide">
+                            <div class="option-left">
+                                <input type="checkbox" id="opt_brand_guide" onchange="toggleOptionClass('opt_brand_guide', 'label-brand-guide'); calculatePrice();">
+                                <span class="custom-control"></span>
+                                <div class="option-info">
+                                    <span class="option-name">Charte Graphique Complète <span class="info-icon" data-tooltip="Document PDF fixant l'usage du logo, typographies et palette de couleurs.">?</span></span>
+                                    <span class="option-desc">Livret de normes d'identité de marque (Brand Book)</span>
+                                </div>
+                            </div>
+                            <span class="option-price">+1000 DH</span>
+                        </label>
+
+                        <!-- Option 2: Logo Animation -->
+                        <label class="checkbox-label" id="label-logo-animation">
+                            <div class="option-left">
+                                <input type="checkbox" id="opt_logo_anim" onchange="toggleOptionClass('opt_logo_anim', 'label-logo-animation'); calculatePrice();">
+                                <span class="custom-control"></span>
+                                <div class="option-info">
+                                    <span class="option-name">Animation de Logo (Motion Design) <span class="info-icon" data-tooltip="Fichier vidéo (MP4/Lottie) du logo s'animant de façon fluide.">?</span></span>
+                                    <span class="option-desc">Idéal pour vidéos YouTube, réseaux et intro</span>
+                                </div>
+                            </div>
+                            <span class="option-price">+800 DH</span>
+                        </label>
+
+                        <!-- Option 3: Stationery Design -->
+                        <label class="checkbox-label" id="label-stationery">
+                            <div class="option-left">
+                                <input type="checkbox" id="opt_stationery" onchange="toggleOptionClass('opt_stationery', 'label-stationery'); calculatePrice();">
+                                <span class="custom-control"></span>
+                                <div class="option-info">
+                                    <span class="option-name">Papeterie & Carte de visite <span class="info-icon" data-tooltip="Fichiers prêts à imprimer pour cartes de visite, en-tête et enveloppes.">?</span></span>
+                                    <span class="option-desc">Design professionnel assorti de votre papeterie</span>
+                                </div>
+                            </div>
+                            <span class="option-price">+400 DH</span>
+                        </label>
+
+                        <!-- Option 4: Social Media Kit -->
+                        <label class="checkbox-label" id="label-social-kit">
+                            <div class="option-left">
+                                <input type="checkbox" id="opt_social_kit" onchange="toggleOptionClass('opt_social_kit', 'label-social-kit'); calculatePrice();">
+                                <span class="custom-control"></span>
+                                <div class="option-info">
+                                    <span class="option-name">Kit Réseaux Sociaux <span class="info-icon" data-tooltip="Bannières et avatars adaptés à LinkedIn, Facebook, Instagram et YouTube.">?</span></span>
+                                    <span class="option-desc">Gabarits et couvertures optimisés</span>
+                                </div>
+                            </div>
+                            <span class="option-price">+500 DH</span>
+                        </label>
+
+                        <!-- Option 5: IP Transfer -->
+                        <label class="checkbox-label" id="label-ip-transfer">
+                            <div class="option-left">
+                                <input type="checkbox" id="opt_ip_transfer" onchange="toggleOptionClass('opt_ip_transfer', 'label-ip-transfer'); handleOmpicGuidance(); calculatePrice();">
+                                <span class="custom-control"></span>
+                                <div class="option-info">
+                                    <span class="option-name">Dépôt à l'OMPIC <span class="info-icon" data-tooltip="L'OMPIC, C'est l'Office Marocain de la Propriété Industrielle et Commerciale">?</span></span>
+                                    <span class="option-desc">Protéction de votre marque par l'OMPIC</span>
+                                </div>
+                            </div>
+                            <span class="option-price">+2000 DH</span>
+                        </label>
+                        <div id="ompic_guidance" class="ompic-guidance-text" style="display: none; margin-top: 0.75rem; padding: 1rem; border-radius: 0.75rem; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); color: #10b981; font-size: 0.95rem; line-height: 1.5;">
+                            Vous pouvez déposer votre marque vous-même sur le site de l'OMPIC :
+                            <a href="http://www.ompic.ma/fr/content/depot-de-marque-au-maroc" target="_blank" rel="noopener noreferrer" style="color: #10b981; text-decoration: underline;">http://www.ompic.ma/fr/content/depot-de-marque-au-maroc</a>
+                            <br>
+                            Suivez les étapes indiquées sur la page pour déposer votre logo sans passer par moi.
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- 3. Formats & Deadlines -->
+                <div class="card">
+                    <div class="card-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        3. Délais & Formats de fichiers
+                    </div>
+                    <div class="option-group">
+                        
+                        <!-- Delivery Deadline -->
+                        <div class="input-group">
+                            <label>Délai de Livraison Souhaité</label>
+                            <div class="select-wrapper">
+                                <select id="deadline_speed" class="form-select" onchange="calculatePrice()">
+                                    <option value="standard">Standard (7 à 10 jours ouvrés) - Tarif normal (x1.0)</option>
+                                    <option value="express">Express (3 à 5 jours) - Urgence modérée (+25%)</option>
+                                    <option value="urgent">Ultra-Urgent (24 à 48 heures) - Prioritaire (+50%)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Formats Option -->
+                        <div style="margin-top: 1rem;">
+                            <label style="font-size: 0.9rem; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 0.75rem;">Formats Supplémentaires Demandés</label>
+                            <div class="option-group">
+                                <label class="checkbox-label" id="label-fmt-web">
+                                    <div class="option-left">
+                                        <input type="checkbox" id="fmt_web" checked disabled>
+                                        <span class="custom-control" style="background-color: var(--primary); border-color: var(--primary);"></span>
+                                        <div class="option-info">
+                                            <span class="option-name">Formats Web (PNG, JPG, SVG)</span>
+                                            <span class="option-desc">Inclus par défaut pour tous les forfaits</span>
+                                        </div>
+                                    </div>
+                                    <span class="option-badge">Inclus</span>
+                                </label>
+
+                                <label class="checkbox-label" id="label-fmt-vector">
+                                    <div class="option-left">
+                                        <input type="checkbox" id="fmt_vector" onchange="toggleOptionClass('fmt_vector', 'label-fmt-vector'); calculatePrice();">
+                                        <span class="custom-control"></span>
+                                        <div class="option-info">
+                                            <span class="option-name">Fichiers Vectoriels Source (AI, EPS, SVG) <span class="info-icon" data-tooltip="Permet d'agrandir le logo à l'infini sans perte de qualité.">?</span></span>
+                                            <span class="option-desc">Inclus dans Standard/Premium (200 DH pour Basic)</span>
+                                        </div>
+                                    </div>
+                                    <span class="option-price" id="fmt_vector_price_label">+200 DH</span>
+                                </label>
+
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- 4. Meeting and Location details -->
+                <div class="card">
+                    <div class="card-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        4. Réunions & Zone Géographique
+                    </div>
+                    <div class="option-group">
+                        
+                        <div class="input-group">
+                            <label>Mode de Réunion Souhaité</label>
+                            <div class="select-wrapper">
+                                <select id="meeting_mode" class="form-select" onchange="toggleMeetingDetails(); calculatePrice();">
+                                    <option value="virtual">En ligne (Zoom, Meet, Teams) - Sans frais (0 DH)</option>
+                                    <option value="in_person">Présentiel / Rencontre physique (Frais de déplacement)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Specific inputs for physical meeting -->
+                        <div id="physical_meeting_details" class="meeting-details">
+                            <div class="flex-vertical">
+                                <label style="font-size: 0.9rem; font-weight: 600; color: var(--text-muted);">Localisation de la réunion (Distance)</label>
+                                <div class="select-wrapper">
+                                    <select id="travel_zone" class="form-select" onchange="calculatePrice()">
+                                        <option value="local">Zone Locale (< 15 km) - A proximité (+200 DH)</option>
+                                        <option value="regional">Zone Régionale (15 à 50 km) (+500 DH)</option>
+                                        <option value="distant">Distance (entre 51km et 120km) (+1500 DH)</option>
+                                    </select>
+                                </div>
+                                <span class="info-text">
+                                    💡 Les réunions physiques incluent le temps passé en déplacement et les frais réels de transport (carburant, péage, stationnement).
+                                </span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- 5. Payment Terms -->
+                <div class="card" id="payment_card">
+                    <div class="card-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                        5. Mode de Règlement
+                    </div>
+                    <div class="option-group">
+                        
+                        <label class="radio-label checked" id="label-pay-split">
+                            <div class="option-left">
+                                <input type="radio" name="payment_mode" value="split" checked onchange="selectPaymentLabel('split'); calculatePrice();">
+                                <span class="custom-control"></span>
+                                <div class="option-info">
+                                    <span class="option-name">Acompte 50% / Solde 50%</span>
+                                    <span class="option-desc">La moitié à la commande, le reste à la livraison finale</span>
+                                </div>
+                            </div>
+                            <span class="option-price">-10% Remise</span>
+                        </label>
+
+                        <label class="radio-label" id="label-pay-upfront">
+                            <div class="option-left">
+                                <input type="radio" name="payment_mode" value="upfront" onchange="selectPaymentLabel('upfront'); calculatePrice();">
+                                <span class="custom-control"></span>
+                                <div class="option-info">
+                                    <span class="option-name">100% à la Commande</span>
+                                    <span class="option-desc">Profitez d'une remise spéciale</span>
+                                </div>
+                            </div>
+                            <span class="option-price">-10% Remise</span>
+                        </label>
+
+                        <label class="radio-label" id="label-pay-installments">
+                            <div class="option-left">
+                                <input type="radio" name="payment_mode" value="installments" onchange="selectPaymentLabel('installments'); calculatePrice();">
+                                <span class="custom-control"></span>
+                                <div class="option-info">
+                                    <span class="option-name">3 Mensualités (3x sans frais)</span>
+                                </div>
+                            </div>
+                            <span class="option-price" id="pay_installments_label"></span>
+                        </label>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Live Estimate Card (Right Panel) -->
+            <div class="sticky-sidebar">
+                <div class="estimate-card">
+                    <div class="estimate-header">
+                        <h3>Mon Estimatif Live</h3>
+                    </div>
+                    <div class="estimate-body">
+                        
+                        <!-- Real-time price counter -->
+                        <div class="price-section">
+                            <span class="price-label">Estimation du Budget</span>
+                            <div class="price-display">
+                                <span id="computed_price">200</span>
+                                <span class="price-currency">DH</span>
+                            </div>
+                        </div>
+
+                        <!-- Estimate Breakdowns -->
+                        <div class="summary-list" id="summary_list_items">
+                            <!-- Items dynamically injected here -->
+                        </div>
+
+                        <!-- Request Quote trigger -->
+                        <button type="button" class="btn btn-primary" onclick="scrollToContact()">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline; margin-right:4px;"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                            Valider cette Configuration
+                        </button>
+                        
+                        <button type="button" class="btn btn-outline" onclick="copyConfigToClipboard()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline; margin-right:4px;"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            Copier le résumé en texte
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 6. In-depth Contact Form -->
+        <div class="contact-card" id="contact-section">
+            <h2 style="font-size: 1.75rem; text-align: center; margin-bottom: 0.5rem; color:#ffffff;">Demander votre Devis Confirmé</h2>
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem;">
+                Validez votre configuration ci-dessus. Vos options ont été enregistrées dans le résumé. Remplissez vos coordonnées pour recevoir votre devis formel par e-mail sous 24h.
+            </p>
+            
+            <form id="quote_request_form" onsubmit="handleFormSubmit(event)">
+                <div class="contact-grid">
+                    
+                    <div class="input-group">
+                        <label for="client_name">Nom Complet / Entreprise *</label>
+                        <input type="text" id="client_name" class="form-input" placeholder="Ex: Jean Dupont / Société ACME" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="client_email">Adresse E-mail *</label>
+                        <input type="email" id="client_email" class="form-input" placeholder="Ex: contact@entreprise.com" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="client_phone">Téléphone</label>
+                        <input type="tel" id="client_phone" class="form-input" placeholder="Ex: +33 6 12 34 56 78">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="client_timeline">Début estimé des travaux</label>
+                        <input type="text" id="client_timeline" class="form-input" placeholder="Ex: Dès la semaine prochaine, dans 1 mois...">
+                    </div>
+
+                    <div class="input-group full-width">
+                        <label for="client_brief">Description succincte du projet de logo *</label>
+                        <textarea id="client_brief" class="form-textarea" placeholder="Expliquez brièvement votre domaine d'activité, le nom du projet, l'esprit général et si vous possédez déjà des références visuelles..." required></textarea>
+                    </div>
+
+                    <!-- Hidden field holds generated text configuration summary -->
+                    <input type="hidden" id="summary_payload" name="summary_payload">
+                </div>
+
+                                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" style="margin-top: 0;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline; margin-right:4px;"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                        Envoyer ma Demande de Devis
+                    </button>
+                </div>
+
+                <div id="reset_warning_box" style="display: none; position: fixed; top: 5rem; left: 50%; transform: translateX(-50%); width: min(94%, 560px); padding: 1rem; background: #ef4444; color: #fff; border-radius: 0.5rem; text-align: center; z-index: 99999; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                    <strong>Attention !</strong> Vous allez effacer toutes les données que vous venez de remplir (choix et formulaire). Êtes-vous sûr ?
+                    <div style="margin-top: 1rem; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+                        <button type="button" class="btn" style="background: #fff; color: #ef4444;" onclick="location.reload()">Oui, effacer</button>
+                        <button type="button" class="btn" style="background: transparent; border: 1px solid #fff; color: #fff;" onclick="document.getElementById('reset_warning_box').style.display='none'">Annuler</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Pricing Transparency Policy -->
+        <div class="pricing-disclaimer">
+            <h4 style="color: #ffffff; margin-bottom: 0.5rem; font-size: 1rem;">Charte de Transparence Tarifaire</h4>
+            <p>
+                En tant qu'infographiste indépendant, je m'engage à appliquer des prix clairs et équitables. Les estimations ci-dessus reflètent le temps de recherche créative, d'exécution technique, les coûts logistiques liés aux déplacements physiques de réunion, ainsi que les frais d'acquisition des formats sources. Aucun frais caché ne sera rajouté lors de l'établissement du contrat final.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast_notification" class="toast">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        <span id="toast_message">Résumé copié dans le presse-papiers !</span>
+    </div>
+
+    <!-- Interactive script containing all pricing calculations -->
+    <script>
+        // Core pricing data
+        const PACKAGES = {
+            basic: { name: "Pack Logo Basic", price: 200 },
+            standard: { name: "Pack Logo Standard", price: 1000 },
+            premium: { name: "Pack Logo Premium (Identité Complète)", price: 2500 }
+        };
+
+        const ADDONS = {
+            opt_brand_guide: { name: "Charte Graphique Complète", price: 1000 },
+            opt_logo_anim: { name: "Animation de Logo (Motion)", price: 800 },
+            opt_stationery: { name: "Design Papeterie / Cartes de visite", price: 400 },
+            opt_social_kit: { name: "Kit Réseaux Sociaux", price: 500 },
+            opt_ip_transfer: { name: "Dépôt à l'OMPIC", price: 2000 }
+        };
+
+        const DEADLINES = {
+            standard: { name: "Délai Standard (7-10 j)", multiplier: 1.0 },
+            express: { name: "Délai Express (3-5 j)", multiplier: 1.25 },
+            urgent: { name: "Délai Ultra-Urgent (24-48h)", multiplier: 1.50 }
+        };
+
+        function getTravelFees() {
+            const pkg = document.querySelector('input[name="logo_package"]:checked').value;
+            const hasCharte = document.getElementById('opt_brand_guide').checked;
+
+            if (pkg === 'premium' && hasCharte) {
+                return {
+                    local:    { name: "Rencontre Zone Locale (<15km)", price: 0 },
+                    regional: { name: "Rencontre Zone Régionale (15-50km)", price: 0 },
+                    distant:  { name: "Distance (entre 51km et 120km)", price: 0 }
+                };
+            } else if ((pkg === 'standard' && hasCharte) || (pkg === 'premium' && !hasCharte)) {
+                return {
+                    local:    { name: "Rencontre Zone Locale (<15km)", price: 0 },
+                    regional: { name: "Rencontre Zone Régionale (15-50km)", price: 0 },
+                    distant:  { name: "Distance (entre 51km et 120km)", price: 500 }
+                };
+            } else if ((pkg === 'basic' && hasCharte) || (pkg === 'standard' && !hasCharte)) {
+                return {
+                    local:    { name: "Rencontre Zone Locale (<15km)", price: 0 },
+                    regional: { name: "Rencontre Zone Régionale (15-50km)", price: 300 },
+                    distant:  { name: "Distance (entre 51km et 120km)", price: 1000 }
+                };
+            } else {
+                return {
+                    local:    { name: "Rencontre Zone Locale (<15km)", price: 200 },
+                    regional: { name: "Rencontre Zone Régionale (15-50km)", price: 500 },
+                    distant:  { name: "Distance (entre 51km et 120km)", price: 1500 }
+                };
+            }
+        }
+
+        function updateTravelDropdown() {
+            const fees = getTravelFees();
+            const select = document.getElementById('travel_zone');
+            if (!select) return;
+            select.options[0].text = fees.local.price === 0
+                ? 'Zone Locale (< 15 km) - A proximité (inclus)'
+                : `Zone Locale (< 15 km) - A proximité (+${fees.local.price} DH)`;
+            select.options[1].text = fees.regional.price === 0
+                ? 'Zone Régionale (15 à 50 km) (inclus)'
+                : `Zone Régionale (15 à 50 km) (+${fees.regional.price} DH)`;
+            select.options[2].text = fees.distant.price === 0
+                ? 'Distance (entre 51km et 120km) (inclus)'
+                : `Distance (entre 51km et 120km) (+${fees.distant.price} DH)`;
+        }
+
+        
+        // Descriptions pour chaque style
+        const STYLE_DESCRIPTIONS = {
+            "Logo Minimaliste": "Un design épuré, simple et mémorable, sans éléments superflus.",
+            "Logo Moderne": "Style actuel, adapté aux tendances numériques d'aujourd'hui.",
+            "Logo Élégant": "Raffiné et sophistiqué, souvent utilisé dans le prêt-à-porter ou la beauté.",
+            "Logo Corporate / Professionnel": "Sérieux, rassurant, idéal pour les cabinets, agences et B2B.",
+            "Logo Futuriste": "Des lignes audacieuses, tournées vers demain, pour la tech ou l'innovation.",
+            "Logo High-Tech": "Design très numérique, souvent avec des polices techniques et angulaires.",
+            "Logo Géométrique": "Construit à partir de formes de base pour un rendu très équilibré.",
+            "Logo Abstrait": "Un symbole conceptuel qui transmet une émotion ou une idée.",
+            "Logo Typographique": "Le nom de la marque stylisé, sans symbole externe.",
+            "Logo Monogramme (Initiales)": "Utilisation élégante des initiales de la marque.",
+            "Logo Icône / Symbole": "Un symbole fort et reconnaissable au premier coup d'œil.",
+            "Logo Mascotte": "Un personnage illustré représentant votre marque.",
+            "Logo Emblème / Badge": "Style classique où le texte est intégré dans un symbole.",
+            "Logo Vintage / Rétro": "Un aspect nostalgique, souvent avec des textures ou des badges.",
+            "Logo Monoline": "Dessiné avec une seule épaisseur de trait pour un aspect artisanal et précis.",
+            "Logo 3D": "Effets de profondeur, de volume et d'ombres.",
+            "Logo Flat Design": "Des couleurs unies et sans relief, très optimisé pour le web.",
+            "Logo Gradient Moderne": "Utilisation de dégradés vibrants pour un aspect fluide.",
+            "Logo Signature": "Style imitant une signature manuscrite pour une touche personnelle.",
+            "Logo Féminin": "Courbes douces, couleurs délicates, souvent utilisé en esthétique.",
+            "Logo Masculin": "Traits forts, gras, souvent angulaires.",
+            "Logo Dynamique / Sportif": "Impression de mouvement, d'énergie et de puissance.",
+            "Logo Luxueux Noir & Or": "Codes du luxe, contraste élevé, aspect premium.",
+            "Logo Nature / Organique": "Éléments liés à l'environnement, couleurs douces et naturelles.",
+            "Logo Artisan / Handmade": "Aspect fait main, authentique et chaleureux.",
+            "Logo Gaming / Esport": "Style agressif, souvent mascotte + typographie épaisse.",
+            "Logo Streetwear": "Urbain, audacieux, rebelle.",
+            "Logo Immobilier": "Structurel, évoquant l'architecture, le toit ou l'investissement.",
+            "Logo Restaurant / Café": "Chaleureux, appétissant, souvent lié au feu, à la toque ou au grain de café.",
+            "Logo Mode / Fashion": "Chic, minimaliste ou monogramme élégant.",
+            "Logo Startup": "Accessible, frais, souvent avec des couleurs vives.",
+            "Logo Instagram Brand": "Pensé spécifiquement pour ressortir dans les petites bulles de profil social.",
+            "Logo Simple et Épuré": "Droit au but, fonctionnel, hautement lisible.",
+            "Logo Coloré": "Palette riche, joyeuse et accessible.",
+            "Logo Noir et Blanc": "Intemporel, très fort contraste, adapté à tout support.",
+            "Logo Luxe / Premium": "Passage automatique à l'offre Premium pour assurer une prestation très haut de gamme.",
+            "Logo Créatif": "Passage automatique à l'offre Standard minimum pour garantir un temps de recherche adéquat."
+        };
+
+        function toggleStyleOptions() {
+            const isChoose = document.querySelector('input[name="style_preference"]:checked').value === 'choose';
+            const dropdown = document.getElementById('style_dropdown_container');
+            const labelTrust = document.getElementById('label-style-trust');
+            const labelChoose = document.getElementById('label-style-choose');
+            
+            if (isChoose) {
+                dropdown.style.display = 'block';
+                labelChoose.classList.add('checked');
+                labelTrust.classList.remove('checked');
+            } else {
+                dropdown.style.display = 'none';
+                labelTrust.classList.add('checked');
+                labelChoose.classList.remove('checked');
+            }
+            calculatePrice();
+        }
+
+        function handleStyleChange() {
+            const select = document.getElementById('logo_style_select');
+            const descBox = document.getElementById('style_description_box');
+            const descTitle = document.getElementById('style_desc_title');
+            const descText = document.getElementById('style_desc_text');
+            const otherBox = document.getElementById('style_other_box');
+            const val = select.value;
+
+            // Reset UI
+            descBox.style.display = 'none';
+            otherBox.style.display = 'none';
+
+            if (val === 'Autre') {
+                otherBox.style.display = 'block';
+            } else if (val) {
+                descTitle.innerText = val;
+                descText.innerText = STYLE_DESCRIPTIONS[val] || '';
+                descBox.style.display = 'block';
+                
+                // Automatisations d'offre
+                if (val === 'Logo Luxe / Premium') {
+                    document.querySelector('input[name="logo_package"][value="premium"]').checked = true;
+                } else if (val === 'Logo Créatif') {
+                    const currentPack = document.querySelector('input[name="logo_package"]:checked').value;
+                    if (currentPack === 'basic') {
+                        document.querySelector('input[name="logo_package"][value="standard"]').checked = true;
+                    }
+                }
+            }
+            
+            calculatePrice();
+        }
+
+        // Utility to visually toggle checklist item selections
+        function toggleOptionClass(checkboxId, labelId) {
+            const checkbox = document.getElementById(checkboxId);
+            const label = document.getElementById(labelId);
+            if (checkbox && label) {
+                if (checkbox.checked) {
+                    label.classList.add('checked');
+                } else {
+                    label.classList.remove('checked');
+                }
+            }
+        }
+
+        function handleOmpicGuidance() {
+            const notice = document.getElementById('ompic_guidance');
+            if (!notice) return;
+            notice.style.display = document.getElementById('opt_ip_transfer').checked ? 'block' : 'none';
+        }
+
+        // Toggle visibility of physical meeting inputs
+        function toggleMeetingDetails() {
+            const meetingMode = document.getElementById('meeting_mode').value;
+            const detailsDiv = document.getElementById('physical_meeting_details');
+            if (meetingMode === 'in_person') {
+                detailsDiv.classList.add('active');
+            } else {
+                detailsDiv.classList.remove('active');
+            }
+        }
+
+        // Synchronize payment radio choices visual style
+        function selectPaymentLabel(selectedVal) {
+            const modes = ['split', 'upfront', 'installments'];
+            modes.forEach(mode => {
+                const label = document.getElementById('label-pay-' + mode);
+                if (label) {
+                    if (mode === selectedVal) {
+                        label.classList.add('checked');
+                    } else {
+                        label.classList.remove('checked');
+                    }
+                }
+            });
+            
+            // Highlight warning if installments selected with total too low
+            calculatePrice();
+        }
+
+        // Run core arithmetic calculations and update DOM
+        let currentCalculatedTotal = 200;
+        let generatedSummaryText = "";
+
+        function calculatePrice() {
+            let summaryItemsHtml = "";
+            let textBreakdown = [];
+            
+            // 0. Style Choice
+            const stylePref = document.querySelector('input[name="style_preference"]:checked')?.value || 'trust';
+            let styleText = "Faites-moi des propositions";
+            if (stylePref === 'choose') {
+                const styleVal = document.getElementById('logo_style_select').value;
+                if (styleVal === 'Autre') {
+                    styleText = "Style à définir : " + document.getElementById('style_other_text').value.substring(0, 100);
+                } else if (styleVal) {
+                    styleText = "Style choisi : " + styleVal;
+                } else {
+                    styleText = "Style à définir";
+                }
+            }
+            textBreakdown.push(`--- CHOIX DU STYLE ---`);
+            textBreakdown.push(`${styleText}`);
+            
+            // 1. Get package type
+
+            const selectedPackageVal = document.querySelector('input[name="logo_package"]:checked').value;
+            const packageInfo = PACKAGES[selectedPackageVal];
+            let basePrice = packageInfo.price;
+            
+            textBreakdown.push(`--- CONFIGURATION DU LOGO ---`);
+            textBreakdown.push(`Formule de base : ${packageInfo.name} (${packageInfo.price} DH)`);
+            summaryItemsHtml += `
+                <div class="summary-item">
+                    <span class="summary-item-name">${packageInfo.name}</span>
+                    <span class="summary-item-val">${packageInfo.price} DH</span>
+                </div>
+            `;
+
+            // 2. Add-ons pricing
+            let addonTotal = 0;
+            Object.keys(ADDONS).forEach(id => {
+                const isChecked = document.getElementById(id).checked;
+                if (isChecked) {
+                    const add = ADDONS[id];
+                    addonTotal += add.price;
+                    textBreakdown.push(`Option : ${add.name} (+${add.price} DH)`);
+                    summaryItemsHtml += `
+                        <div class="summary-item">
+                            <span class="summary-item-name">${add.name}</span>
+                            <span class="summary-item-val">+${add.price} DH</span>
+                        </div>
+                    `;
+                }
+            });
+
+            // 3. Formats rules (Vector and Print)
+            let formatsTotal = 0;
+            
+            // Vector file source cost depends on package: Standard and Premium include it for free. Basic is +200 DH.
+            const vectorCheckbox = document.getElementById('fmt_vector');
+            const vectorPriceLabel = document.getElementById('fmt_vector_price_label');
+            const vectorLabel = document.getElementById('label-fmt-vector');
+            
+            if (selectedPackageVal === 'basic') {
+                vectorPriceLabel.innerText = "+200 DH";
+                vectorCheckbox.disabled = false;
+                if (!vectorCheckbox.checked && vectorLabel) {
+                    vectorLabel.classList.remove('checked');
+                }
+                if (vectorCheckbox.checked) {
+                    formatsTotal += 200;
+                    textBreakdown.push(`Format : Fichiers Sources Vectoriels (+200 DH)`);
+                    summaryItemsHtml += `
+                        <div class="summary-item">
+                            <span class="summary-item-name">Fichiers Vectoriels (Basic)</span>
+                            <span class="summary-item-val">+200 DH</span>
+                        </div>
+                    `;
+                }
+            } else {
+                // If package standard/premium, vector is automatically free / included
+                vectorPriceLabel.innerText = "Inclus";
+                vectorCheckbox.checked = true;
+                vectorCheckbox.disabled = true;
+                if (vectorLabel) {
+                    vectorLabel.classList.add('checked');
+                }
+                textBreakdown.push(`Format : Fichiers Sources Vectoriels (Inclus)`);
+                summaryItemsHtml += `
+                    <div class="summary-item">
+                        <span class="summary-item-name">Fichiers Vectoriels</span>
+                        <span class="summary-item-val accent">Inclus</span>
+                    </div>
+                `;
+            }
+
+
+
+            // Subtotal before multiplier / travel costs
+            let subtotalCreation = basePrice + addonTotal + formatsTotal;
+
+            // 4. Urgency Multiplier (applied on creation subtotal)
+            const deadlineVal = document.getElementById('deadline_speed').value;
+            const deadlineObj = DEADLINES[deadlineVal];
+            let multiplierPriceEffect = 0;
+            
+            if (deadlineObj.multiplier > 1.0) {
+                multiplierPriceEffect = Math.round(subtotalCreation * (deadlineObj.multiplier - 1.0));
+                textBreakdown.push(`Urgence : ${deadlineObj.name} (+${Math.round((deadlineObj.multiplier-1)*100)}% soit +${multiplierPriceEffect} DH)`);
+                summaryItemsHtml += `
+                    <div class="summary-item">
+                        <span class="summary-item-name">${deadlineObj.name}</span>
+                        <span class="summary-item-val">+${multiplierPriceEffect} DH</span>
+                    </div>
+                `;
+            } else {
+                summaryItemsHtml += `
+                    <div class="summary-item">
+                        <span class="summary-item-name">Délai de Livraison Standard</span>
+                        <span class="summary-item-val accent">Normal</span>
+                    </div>
+                `;
+            }
+
+            let creationPriceWithUrgency = subtotalCreation + multiplierPriceEffect;
+
+            // 5. Travel & Meeting Fees (flat fee added at the end)
+            updateTravelDropdown();
+            const meetingMode = document.getElementById('meeting_mode').value;
+            let travelFee = 0;
+            if (meetingMode === 'in_person') {
+                const zoneVal = document.getElementById('travel_zone').value;
+                const travelFees = getTravelFees();
+                const zoneObj = travelFees[zoneVal];
+                travelFee = zoneObj.price;
+                if (travelFee === 0) {
+                    textBreakdown.push(`Réunion : Présentiel - ${zoneObj.name} (Inclus)`);
+                    summaryItemsHtml += `
+                        <div class="summary-item">
+                            <span class="summary-item-name">${zoneObj.name}</span>
+                            <span class="summary-item-val accent">Inclus</span>
+                        </div>
+                    `;
+                } else {
+                    textBreakdown.push(`Réunion : Présentiel - ${zoneObj.name} (+${travelFee} DH)`);
+                    summaryItemsHtml += `
+                        <div class="summary-item">
+                            <span class="summary-item-name">${zoneObj.name}</span>
+                            <span class="summary-item-val">+${travelFee} DH</span>
+                        </div>
+                    `;
+                }
+            } else {
+                textBreakdown.push(`Réunion : Visioconférence (Zoom/Meet/Teams) (0 DH)`);
+                summaryItemsHtml += `
+                    <div class="summary-item">
+                        <span class="summary-item-name">Réunion en Visioconférence</span>
+                        <span class="summary-item-val accent">Gratuit</span>
+                    </div>
+                `;
+            }
+
+            // Total before payment terms adjustment
+            let prePaymentTotal = creationPriceWithUrgency + travelFee;
+
+            // 6. Payment adjustments
+            const paymentModeVal = document.querySelector('input[name="payment_mode"]:checked').value;
+            let paymentAdjustmentText = "Acompte 50% / Solde 50% à la livraison";
+            let finalPrice = prePaymentTotal;
+            let paymentPriceEffect = 0;
+            
+            // Check installments requirements
+            const instRadio = document.getElementById('label-pay-installments');
+            if (prePaymentTotal < 1000) {
+                // If price is too low, disable or show warning for installments. Let's show informational message.
+                document.getElementById('pay_installments_label').innerText = "(Min 1000 DH)";
+                // If they checked installments but price is low, fallback to split silently or allow with a disclaimer
+            } else {
+                document.getElementById('pay_installments_label').innerText = "";
+            }
+
+            const paymentCard = document.getElementById('payment_card');
+            if (selectedPackageVal === 'basic') {
+                if(paymentCard) paymentCard.style.display = 'none';
+                paymentAdjustmentText = `100% à la commande (Options de paiement non disponibles pour ce pack)`;
+                textBreakdown.push(`Modalité Règlement : 100% à la commande`);
+            } else {
+                if(paymentCard) paymentCard.style.display = 'block';
+                if (paymentModeVal === 'upfront') {
+                    // 10% discount on the creation base
+                    paymentPriceEffect = -Math.round(creationPriceWithUrgency * 0.10);
+                    finalPrice += paymentPriceEffect;
+                    paymentAdjustmentText = `Paiement 100% à la commande (-10% de remise sur la création soit -${Math.abs(paymentPriceEffect)} DH)`;
+                    textBreakdown.push(`Modalité Règlement : 100% upfront (Remise de -${Math.abs(paymentPriceEffect)} DH)`);
+                    summaryItemsHtml += `
+                        <div class="summary-item">
+                            <span class="summary-item-name">Remise acompte</span>
+                            <span class="summary-item-val" style="color: var(--accent);">${paymentPriceEffect} DH</span>
+                        </div>
+                    `;
+                } else if (paymentModeVal === 'installments') {
+                    // No admin fee on total
+                    paymentPriceEffect = 0;
+                    finalPrice += paymentPriceEffect;
+                    paymentAdjustmentText = `Paiement en 3 mensualités (3 mensualités de ${Math.round(finalPrice / 3)} DH)`;
+                    textBreakdown.push(`Modalité Règlement : 3x Mensualités`);
+                } else {
+                    // Split 50/50 - 5% discount
+                    paymentPriceEffect = -Math.round(creationPriceWithUrgency * 0.05);
+                    finalPrice += paymentPriceEffect;
+                    paymentAdjustmentText = `Acompte 50% / Solde 50% (-5% de remise sur la création soit -${Math.abs(paymentPriceEffect)} DH)`;
+                    textBreakdown.push(`Modalité Règlement : Acompte 50% / Solde 50% (Remise de -${Math.abs(paymentPriceEffect)} DH)`);
+                    summaryItemsHtml += `
+                        <div class="summary-item">
+                            <span class="summary-item-name">Remise acompte</span>
+                            <span class="summary-item-val" style="color: var(--accent);">${paymentPriceEffect} DH</span>
+                        </div>
+                    `;
+                }
+            }
+
+            // Protect against minimums (lowest possible price is basic 200 DH, or even lower with discount)
+            if (finalPrice < 100) finalPrice = 100;
+
+            // Animate number countdown/countup
+            animatePriceDisplay(finalPrice);
+            currentCalculatedTotal = finalPrice;
+
+            // Store summary text for copy paste or email submission
+            textBreakdown.push(`----------------------------------`);
+            textBreakdown.push(`ESTIMATION BUDGET TOTAL : ${finalPrice} DH`);
+            textBreakdown.push(`Modalités : ${paymentAdjustmentText}`);
+            generatedSummaryText = textBreakdown.join("\n");
+            
+            // Inject summary list items HTML
+            document.getElementById('summary_list_items').innerHTML = summaryItemsHtml;
+            
+            // Pre-fill hidden value
+            document.getElementById('summary_payload').value = generatedSummaryText;
+        }
+
+        // Rolling number count animation
+        function animatePriceDisplay(targetValue) {
+            const priceEl = document.getElementById('computed_price');
+            const startVal = parseInt(priceEl.innerText) || 0;
+            const duration = 400; // ms
+            const startTime = performance.now();
+
+            function updateNumber(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                
+                // Ease out quad formula
+                const easeProgress = progress * (2 - progress);
+                const currentVal = Math.round(startVal + (targetValue - startVal) * easeProgress);
+                
+                priceEl.innerText = currentVal;
+                
+                if (progress < 1) {
+                    requestAnimationFrame(updateNumber);
+                } else {
+                    priceEl.innerText = targetValue;
+                }
+            }
+            requestAnimationFrame(updateNumber);
+        }
+
+        // Copy plain text summary to user's clipboard
+        function copyConfigToClipboard() {
+            const dummyTextArea = document.createElement("textarea");
+            dummyTextArea.value = `DEVIS ESTIMATIF TRANSPARENT - CRÉATION GRAPHISME\n\n` + generatedSummaryText + `\n\nSimulé le ${new Date().toLocaleDateString('fr-FR')}`;
+            document.body.appendChild(dummyTextArea);
+            dummyTextArea.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummyTextArea);
+            
+            showToast("Résumé copié dans le presse-papiers !");
+        }
+
+        // Smooth scroll helper
+        function scrollToContact() {
+            const contactSection = document.getElementById('contact-section');
+            contactSection.scrollIntoView({ behavior: 'smooth' });
+            
+            // Highlight name field briefly to draw focus
+            setTimeout(() => {
+                document.getElementById('client_name').focus();
+            }, 600);
+        }
+
+        // Show customizable Toast notifications
+        function showToast(message) {
+            const toast = document.getElementById('toast_notification');
+            document.getElementById('toast_message').innerText = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Handle client submission action
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('client_name').value;
+            const email = document.getElementById('client_email').value;
+            const phone = document.getElementById('client_phone').value || "Non spécifié";
+            const timeline = document.getElementById('client_timeline').value || "Non spécifié";
+            const brief = document.getElementById('client_brief').value;
+            
+            const emailSubject = encodeURIComponent(`Demande de Devis Logo - ${name}`);
+            const bodyContent = encodeURIComponent(
+                `Bonjour,\n\n` +
+                `Je souhaite valider une configuration pour une création de logo.\n\n` +
+                `--- DÉTAILS DU CLIENT ---\n` +
+                `Nom : ${name}\n` +
+                `E-mail : ${email}\n` +
+                `Téléphone : ${phone}\n` +
+                `Date de début : ${timeline}\n\n` +
+                `--- DESCRIPTION DU BRIEF ---\n` +
+                `${brief}\n\n` +
+                `--- ESTIMATION SIMULÉE ---\n` +
+                `${generatedSummaryText}\n\n` +
+                `Merci de me recontacter avec votre devis final d'infographiste.`
+            );
+            
+            // Open user default mail program
+            window.location.href = `mailto:votre.email@portfolio.com?subject=${emailSubject}&body=${bodyContent}`;
+            
+            showToast("Mailto généré ! Veuillez envoyer l'e-mail pré-rempli.");
+        }
+
+        // Initial launch
+        window.addEventListener('DOMContentLoaded', () => {
+            calculatePrice();
+        });
+    </script>
+</body>
+</html>
